@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>朱雨佳 Jenny Zhu · 市场营销与品牌策略</title>
+<meta name="description" content="朱雨佳的个人网站：香港大学市场营销硕士在读，阿姆斯特丹大学媒体与文化本科。品牌策略、整合营销、消费者洞察。">
+<style>
+  :root{
+    --ink:#0a0a0b;
+    --ink2:#131315;
+    --paper:#f2eee6;
+    --muted:#8c877e;
+    --line:rgba(242,238,230,.14);
+    --accent:#f0562b;
+    --pad:6vw;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{
+    background:var(--ink);color:var(--paper);
+    font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  .serif{font-family:"Songti SC","STSong","Source Han Serif SC",Georgia,serif}
+  .mono{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:11px;letter-spacing:.08em}
+
+  header{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:20px var(--pad);
+    mix-blend-mode:difference;
+  }
+  header .brand{font-size:13px;letter-spacing:.04em}
+  header nav{display:flex;gap:22px;font-size:12px;color:var(--paper);opacity:.6}
+  header nav span{cursor:default}
+
+  .progress{
+    position:fixed;right:14px;top:0;bottom:0;width:1px;
+    background:var(--line);z-index:60;
+  }
+  .progress i{
+    position:absolute;top:0;left:0;width:1px;height:0;
+    background:var(--accent);display:block;
+  }
+
+  .hero{height:240vh;position:relative}
+  .hero-inner{
+    position:sticky;top:0;height:100vh;
+    display:flex;flex-direction:column;justify-content:center;align-items:center;
+    overflow:hidden;
+  }
+  .hero-meta{
+    position:absolute;top:9vh;left:var(--pad);right:var(--pad);
+    display:flex;justify-content:space-between;
+    font-size:11px;letter-spacing:.1em;color:var(--muted);
+    text-transform:none;
+  }
+  .hero-name{
+    font-family:"Microsoft YaHei","微软雅黑","PingFang SC","Hiragino Sans GB","Microsoft YaHei UI",sans-serif;
+    font-weight:400;line-height:.92;letter-spacing:-.01em;
+    font-size:11vw;white-space:nowrap;
+    will-change:font-size,letter-spacing;
+  }
+  .hero-sub{
+    position:absolute;bottom:11vh;left:var(--pad);right:var(--pad);
+    display:flex;justify-content:space-between;gap:24px;
+    font-size:13px;color:var(--muted);line-height:1.8;
+  }
+  .hero-sub .r{text-align:right}
+  .scroll-hint{
+    position:absolute;bottom:4vh;left:50%;transform:translateX(-50%);
+    font-size:11px;letter-spacing:.18em;color:var(--muted);
+    display:flex;flex-direction:column;align-items:center;gap:8px;
+  }
+  .scroll-hint em{display:block;width:1px;height:34px;background:var(--line);position:relative;overflow:hidden}
+  .scroll-hint em::after{
+    content:"";position:absolute;top:-34px;left:0;width:1px;height:34px;
+    background:var(--paper);animation:drop 2s cubic-bezier(.7,0,.3,1) infinite;
+  }
+  @keyframes drop{0%{top:-34px}60%,100%{top:34px}}
+
+  section.pad{padding:16vh var(--pad)}
+  .kicker{
+    display:flex;align-items:center;gap:14px;
+    font-size:11px;letter-spacing:.16em;color:var(--muted);margin-bottom:6vh;
+  }
+  .kicker::after{content:"";flex:1;height:1px;background:var(--line)}
+
+  .statement{font-size:clamp(26px,4.4vw,58px);line-height:1.45;font-weight:400;letter-spacing:.01em}
+  .statement .line{display:block;opacity:0;transform:translateY(28px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+  .statement .line.in{opacity:1;transform:none}
+  .statement .dim{color:var(--muted)}
+  .statement .hl{color:var(--accent)}
+
+  .pin{height:460vh;position:relative}
+  .pin-inner{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;align-items:center}
+  .track{display:flex;align-items:stretch;gap:4vw;padding:0 var(--pad);will-change:transform}
+  .card{
+    flex:0 0 auto;width:46vw;max-width:620px;
+    border-top:1px solid var(--line);padding-top:22px;
+    display:flex;flex-direction:column;justify-content:space-between;
+  }
+  .card .yr{font-size:clamp(64px,9vw,132px);line-height:.85;font-weight:400;color:var(--paper)}
+  .card .yr small{display:block;font-size:11px;letter-spacing:.16em;color:var(--muted);margin-top:14px;font-family:ui-monospace,monospace}
+  .card .body{margin-top:auto;padding-top:40px}
+  .card h3{font-size:20px;font-weight:400;line-height:1.5}
+  .card .role{font-size:12px;color:var(--accent);margin-top:8px;letter-spacing:.04em}
+  .card ul{list-style:none;margin-top:18px;display:flex;flex-direction:column;gap:9px}
+  .card li{font-size:13px;line-height:1.75;color:var(--muted);padding-left:14px;position:relative}
+  .card li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:1px;background:var(--muted)}
+  .card li b{color:var(--paper);font-weight:400}
+  .card.intro{width:34vw;max-width:400px}
+  .card.intro .yr{font-size:clamp(28px,3.6vw,44px);line-height:1.35}
+  .hint-x{display:flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.14em;color:var(--muted);margin-top:26px}
+  .hint-x span{display:block;width:46px;height:1px;background:var(--accent)}
+
+  .edu-stack{height:280vh;position:relative}
+  .edu-sticky{position:sticky;top:0;height:100vh;display:flex;align-items:center;overflow:hidden}
+  .edu-wrap{width:100%;padding:0 var(--pad)}
+  .edu-wrap .kicker{margin-bottom:3.4vh}
+  .edu-deck{position:relative;height:min(42vh,330px);overflow:hidden}
+  .edu-card{
+    position:absolute;inset:0;overflow:hidden;
+    background:var(--ink2);border:1px solid var(--line);border-radius:3px;
+    padding:4vh 3.4vw;
+    display:flex;flex-direction:column;
+    will-change:transform,opacity;
+  }
+  .edu-head{
+    display:flex;justify-content:space-between;align-items:baseline;gap:16px;
+    font-family:ui-monospace,monospace;font-size:11px;letter-spacing:.1em;color:var(--muted);
+  }
+  .edu-body{margin-top:2vh;display:flex;flex-direction:column;justify-content:center;flex:1;padding-bottom:2vh}
+  .edu-body h3{font-size:clamp(28px,4.6vw,62px);font-weight:400;line-height:1.12;letter-spacing:-.01em}
+  .edu-deg{font-size:13px;color:var(--accent);margin-top:10px;letter-spacing:.05em}
+  .edu-body p{font-size:12px;line-height:1.9;color:var(--muted);margin-top:2.6vh;max-width:560px}
+  .ghost{
+    position:absolute;right:2vw;bottom:-3vh;line-height:1;font-weight:400;
+    font-size:clamp(90px,15vw,190px);opacity:.055;pointer-events:none;
+  }
+
+  .contact{padding:13vh var(--pad) 11vh;border-top:1px solid var(--line)}
+  .contact h2{font-size:clamp(34px,7vw,96px);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+  .contact a{
+    display:inline-block;margin-top:6vh;font-size:clamp(15px,1.7vw,22px);
+    color:var(--paper);text-decoration:none;border-bottom:1px solid var(--accent);
+    padding-bottom:6px;transition:color .3s;
+  }
+  .contact a:hover{color:var(--accent)}
+  .contact .meta{display:flex;gap:40px;margin-top:8vh;font-size:12px;color:var(--muted);flex-wrap:wrap}
+  .tagline{margin-top:14px;font-size:13px;color:var(--muted);max-width:460px;line-height:1.9}
+
+  @media(max-width:760px){
+    .card{width:78vw}
+    .card.intro{width:64vw}
+    .edu-deck{height:62vh}
+    .edu-card{padding:3.4vh 6vw}
+    .ghost{right:4vw;bottom:-1vh}
+    .hero-sub{flex-direction:column;gap:8px}
+    .hero-sub .r{text-align:left}
+    header nav{display:none}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">朱雨佳 / Jenny Zhu</div>
+  <nav><span>关于</span><span>经历</span><span>教育</span><span>联系</span></nav>
+</header>
+
+<div class="progress"><i id="bar"></i></div>
+
+<section class="hero" id="hero">
+  <div class="hero-inner">
+    <div class="hero-meta">
+      <span>个人网站 · 2026</span>
+      <span>上海 / 香港</span>
+    </div>
+    <h1 class="hero-name" id="heroName">朱雨佳</h1>
+    <div class="hero-sub">
+      <span>市场营销硕士在读 · 香港大学<br>媒体与文化本科 · 阿姆斯特丹大学</span>
+      <span class="r">品牌策略 / 整合营销 / 消费者洞察<br>yujiazhu2004@outlook.com</span>
+    </div>
+    <div class="scroll-hint"><em></em>向下滚动</div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="kicker">01 关于</div>
+  <div class="statement" id="statement">
+    <span class="line">四年，四段实习。</span>
+    <span class="line dim">从 4A 到携程，</span>
+    <span class="line dim">再到医疗器械出海。</span>
+    <span class="line">一直在做同一件事——</span>
+    <span class="line">找到人，<span class="hl">说对话</span>。</span>
+  </div>
+</section>
+
+<section class="pin" id="pin">
+  <div class="pin-inner">
+    <div class="track" id="track">
+      <div class="card intro">
+        <div>
+          <div class="yr serif">02<br>经历</div>
+          <div class="hint-x"><span></span>横向滑动</div>
+        </div>
+        <div class="body">
+          <ul>
+            <li>每一年都在一个完全不同的行业</li>
+            <li>但每一次都在解决"怎么让人愿意看"</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="yr serif">2022<small>乐擎网络科技 · 上海</small></div>
+        <div class="body">
+          <h3>儿童 IP 内容营销</h3>
+          <div class="role">市场部实习 / 2022.06 — 08</div>
+          <ul>
+            <li>整合 <b>15+ 平台</b>日活与投放数据，支撑渠道节奏调整</li>
+            <li>梳理 IP 衍生品在多平台应用商店的广告位占用</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="yr serif">2023<small>赞意互动 · 上海</small></div>
+        <div class="body">
+          <h3>抖音蓝 V 代运营</h3>
+          <div class="role">AE 实习 / 2023.06 — 08</div>
+          <ul>
+            <li>两个月发布 <b>100+ 条</b>视频，播放 <b>400 万+</b></li>
+            <li>暑期 campaign：视频 <b>5,000 万+</b> 播放，话题 <b>7,000 万+</b> 浏览</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="yr serif">2025<small>携程集团 · 上海</small></div>
+        <div class="body">
+          <h3>出境营销与整合传播</h3>
+          <div class="role">出境营销实习 / 2025.05 — 08</div>
+          <ul>
+            <li>端午传播方案落地，话题曝光 <b>9,000 万+</b></li>
+            <li>独立监测 4 大跨境租车平台全链路触点</li>
+            <li>2 期问卷 <b>2,000+</b> 样本拆人群包，优化 Push 策略</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="yr serif">2026<small>微创医疗机器人 · 上海</small></div>
+        <div class="body">
+          <h3>海外分销渠道开发</h3>
+          <div class="role">海外销售实习 / 2026.01 — 06</div>
+          <ul>
+            <li>周均触达 <b>200+</b> 分销商，覆盖 <b>20+</b> 国家地区</li>
+            <li>促成尼泊尔、葡萄牙、印尼 <b>3 家</b>进入代理协议签约</li>
+            <li>CMEF 与广交会收集线索 <b>100+</b>，10+ 进入意向洽谈</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card intro">
+        <div>
+          <div class="yr serif">下一站<br>2027</div>
+        </div>
+        <div class="body">
+          <ul>
+            <li>香港大学市场营销硕士，2027 年毕业</li>
+            <li>找一份把品牌与增长放在一起做的工作</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="edu-stack" id="eduStack">
+  <div class="edu-sticky">
+    <div class="edu-wrap">
+      <div class="kicker">03 教育</div>
+      <div class="edu-deck" id="eduDeck">
+
+        <article class="edu-card">
+          <div class="edu-head"><span>01 / 现在</span><span>2026.09 — 2027.06</span></div>
+          <div class="edu-body">
+            <h3 class="serif">香港大学</h3>
+            <div class="edu-deg">市场营销 · 硕士</div>
+            <p>品牌策略 / 广告与整合营销 / AI、算法与在线市场 / 定价策略与技巧</p>
+          </div>
+          <div class="ghost serif">01</div>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-head"><span>02 / 本科</span><span>2022.09 — 2025.06</span></div>
+          <div class="edu-body">
+            <h3 class="serif">阿姆斯特丹大学</h3>
+            <div class="edu-deg">媒体与文化 · 学士</div>
+            <p>数字方法与编程导论 / 媒体理论 / 电影研究 / 媒体美学 / 媒介文化的演变</p>
+          </div>
+          <div class="ghost serif">02</div>
+        </article>
+
+        <article class="edu-card">
+          <div class="edu-head"><span>03 / 交换</span><span>2025.01 — 2025.05</span></div>
+          <div class="edu-body">
+            <h3 class="serif">新加坡国立大学</h3>
+            <div class="edu-deg">交换学期</div>
+            <p>经济分析概论 / 定性研究 / 中文媒介与文化产业 / 数字媒体文化</p>
+          </div>
+          <div class="ghost serif">03</div>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact">
+  <div class="kicker">04 联系</div>
+  <h2 class="serif">聊一聊？</h2>
+  <a href="mailto:yujiazhu2004@outlook.com">yujiazhu2004@outlook.com</a>
+  <p class="tagline">市场营销硕士在读，媒体与文化出身。会写方案，会剪片子，也会拆人群包。摄影、中阮八级、托福 106。</p>
+  <div class="meta">
+    <span>上海 / 香港</span>
+    <span>13816722843</span>
+  </div>
+</section>
+
+<script>
+(function(){
+  var hero = document.getElementById('hero');
+  var heroName = document.getElementById('heroName');
+  var pin = document.getElementById('pin');
+  var track = document.getElementById('track');
+  var stack = document.getElementById('eduStack');
+  var eduCards = Array.prototype.slice.call(document.querySelectorAll('.edu-card'));
+  var bar = document.getElementById('bar');
+
+  function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+
+  function onScroll(){
+    var y = window.scrollY || window.pageYOffset;
+    var vh = window.innerHeight;
+
+    var hp = clamp(y / (hero.offsetHeight - vh), 0, 1);
+    var size = 11 + hp * 11;
+    heroName.style.fontSize = size + 'vw';
+    heroName.style.letterSpacing = (-0.02 - hp * 0.03) + 'em';
+
+    var rect = pin.getBoundingClientRect();
+    var total = pin.offsetHeight - vh;
+    var pp = clamp(-rect.top / total, 0, 1);
+    var maxX = Math.max(0, track.scrollWidth - window.innerWidth);
+    track.style.transform = 'translate3d(' + (-pp * maxX) + 'px,0,0)';
+
+    var sRect = stack.getBoundingClientRect();
+    var sTotal = stack.offsetHeight - vh;
+    var sp = clamp(-sRect.top / sTotal, 0, 1);
+    function enterOf(idx){
+      if (idx === 0) return 1;
+      return clamp((sp - (idx - 1) * 0.47) / 0.46, 0, 1);
+    }
+    function ease(t){ return 1 - Math.pow(1 - t, 3); }
+    eduCards.forEach(function(c, i){
+      var self = ease(enterOf(i));
+      var next = ease(enterOf(i + 1));
+      c.style.zIndex = i + 1;
+      var ty = (1 - self) * 108 - next * 120;
+      c.style.transform = 'translate3d(0,' + ty + '%,0)';
+      c.style.opacity = 1;
+    });
+
+    var docH = document.documentElement.scrollHeight - vh;
+    bar.style.height = (y / docH * 100) + '%';
+  }
+
+  function req(){ onScroll(); }
+  window.addEventListener('scroll', req, {passive:true});
+  window.addEventListener('resize', req);
+  onScroll();
+
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting) e.target.classList.add('in');
+    });
+  }, {threshold:.25});
+
+  document.querySelectorAll('#statement .line').forEach(function(el,i){
+    el.style.transitionDelay = (i * 110) + 'ms';
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
